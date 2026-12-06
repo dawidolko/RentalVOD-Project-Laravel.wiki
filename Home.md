@@ -1,84 +1,43 @@
-# RentalVOD Project Laravel
+# RentalVOD
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/RentalVOD-Project-Laravel/Build.yml?label=build&logo=github)](https://github.com/dawidolko/RentalVOD-Project-Laravel/actions)
-[![License](https://img.shields.io/github/license/dawidolko/RentalVOD-Project-Laravel)](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/RentalVOD-Project-Laravel?style=social)](https://github.com/dawidolko/RentalVOD-Project-Laravel/stargazers)
+RentalVOD is a film rental (VOD) web application built with Laravel. Visitors browse the catalogue; signed-in users fill a basket, check out and get a loan with a return date, and can upgrade a title to its premium (extended) version. Around that sit loyalty points, referral codes, friendships, opinions and film recommendations between friends.
 
-## Overview
+The recommendation engine is a [Hoa\Ruler](https://github.com/hoaproject/Ruler) expression stored in the Laravel cache. The admin edits the thresholds in the settings screen and the catalogue recommends by the new rule straight away, without a code change.
 
-A comprehensive video-on-demand rental platform built with Laravel framework, featuring movie catalog, rental management, streaming capabilities, and payment processing. This full-stack application provides a complete solution for online video rental services with user subscriptions, viewing history, and content management.
+**Video demo:** [YouTube walkthrough](https://www.youtube.com/watch?v=uPIp8MLDDec)
 
-### Key Features
+## Features
 
-- 🎬 **Movie Catalog** - Browse and search video content
-- 💳 **Rental System** - Pay-per-view and subscription models
-- 📺 **Streaming** - Video playback integration
-- 👤 **User Accounts** - Profile management and watch history
-- 🔍 **Advanced Search** - Filter by genre, year, rating
-- ⭐ **Reviews & Ratings** - User feedback system
-- 📊 **Admin Dashboard** - Content and user management
-- 💰 **Payment Integration** - Secure transaction processing
+- Film catalogue with categories, search and a film page with opinions and ratings
+- Session-based basket and checkout that creates a loan
+- Premium upgrade for the extended version of a film
+- Loyalty points (awarded at checkout) and referral codes
+- Friend requests (send, accept, decline, remove) and recommending a film to a friend
+- Editable recommendation rule (`app/Services/RecommendationService.php`)
+- Admin area: users, orders, per-user order history, films, categories, promotions, a super-promo price per film and the rule settings
+- Generated `sitemap.xml` and `robots.txt`
+- Polish and English language files (`lang/pl`, `lang/en`)
+- An accessibility panel on every page (text size, contrast, font, motion)
 
-## Technology Stack
+## Tech stack
 
-- **Laravel** - PHP framework
-- **MySQL** - Database management
-- **Blade** - Templating engine
-- **JavaScript** - Frontend interactivity
-- **CSS3** - Styling and layout
-- **Bootstrap** - UI components
-- **Video.js** - Video player
+| Part | Technology |
+| --- | --- |
+| Backend | PHP ^8.2, Laravel ^12.0 (lockfile: 12.x), Blade views |
+| Rule engine | hoa/ruler ^2.17 |
+| Other PHP packages | bensampo/laravel-enum, stripe/stripe-php, laravel/tinker |
+| Frontend build | Vite 7, laravel-vite-plugin, Bootstrap 5.3, axios |
+| Database | MySQL (default connection in `.env.example`) |
+| Tests | PHPUnit 11 |
 
-## Project Structure
+## Pages
 
-```
-RentalVOD-Project-Laravel/
-├── app/
-│   ├── Http/
-│   ├── Models/
-│   └── Services/
-├── resources/
-│   ├── views/
-│   ├── js/
-│   └── css/
-├── database/
-├── routes/
-└── README.md
-```
+- [[Getting Started|Getting-Started]]
+- [[Architecture]]
+- [[Deployment]]
+- [[FAQ]]
+- [[Support]]
 
-## Quick Start
+## Documentation and license
 
-```bash
-# Clone repository
-git clone https://github.com/dawidolko/RentalVOD-Project-Laravel.git
-
-# Navigate to project
-cd RentalVOD-Project-Laravel
-
-# Install dependencies
-composer install
-
-# Copy environment file
-cp .env.example .env
-
-# Generate application key
-php artisan key:generate
-
-# Run migrations
-php artisan migrate
-
-# Seed database
-php artisan db:seed
-
-# Start development server
-php artisan serve
-```
-
-## Author
-
-**Dawid Olko**
-- GitHub: https://github.com/dawidolko
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+Project documentation (PDF/DOCX and an ERD) is in [`docs/`](https://github.com/dawidolko/RentalVOD-Project-Laravel/tree/main/docs). The application code is MIT licensed, see [LICENSE](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/LICENSE); fonts, icons and images keep their own terms, listed in [CREDITS.md](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/CREDITS.md).
