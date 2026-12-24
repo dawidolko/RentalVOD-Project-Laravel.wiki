@@ -2,7 +2,7 @@
 
 ### Which Laravel version is it?
 
-`composer.json` requires `laravel/framework ^12.0` and the lockfile resolves to 12.x. The README badge and table still say Laravel 11; the code is on 12.
+`composer.json` requires `laravel/framework ^12.0` and the lockfile resolves to 12.x. The project was started on Laravel 11.
 
 ### Is there a real payment step?
 
