@@ -62,6 +62,8 @@ erDiagram
 
 An ERD image is in [`docs/img/ERD.png`](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/docs/img/ERD.png).
 
+![ERD diagram of the rentalvod database with its tables and foreign keys](https://raw.githubusercontent.com/dawidolko/RentalVOD-Project-Laravel/main/docs/img/ERD.png)
+
 ## Request flow: checkout
 
 ```mermaid

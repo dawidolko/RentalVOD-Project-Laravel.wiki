@@ -1,5 +1,7 @@
 # RentalVOD
 
+![RentalVOD: a picture of the project above a band with its logo, its name and rentalvod.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/RentalVOD-Project-Laravel/images/banner.jpg)
+
 RentalVOD is a film rental (VOD) web application built with Laravel. Visitors browse the catalogue; signed-in users fill a basket, check out and get a loan with a return date, and can upgrade a title to its premium (extended) version. Around that sit loyalty points, referral codes, friendships, opinions and film recommendations between friends.
 
 The recommendation engine is a [Hoa\Ruler](https://github.com/hoaproject/Ruler) expression stored in the Laravel cache. The admin edits the thresholds in the settings screen and the catalogue recommends by the new rule straight away, without a code change.
