@@ -7,12 +7,15 @@ RentalVOD is a server-rendered Laravel application: routes in `routes/web.php` c
 ```text
 RentalVOD-Project-Laravel/
 ├── app/
-│   ├── Http/Controllers/   # Home, Movies, Users, Auth, Opinion, Friendship, MovieRecommendation, Admin
-│   ├── Http/Middleware/    # IsAdmin, CheckNotAdmin, EnsureUserHasLoyaltyPoints, ShareDataToViews
+│   ├── Http/Controllers/   # Home, Movies, Users, Auth, Opinion, Friendship, MovieRecommendation, Admin, Demo
+│   ├── Http/Middleware/    # IsAdmin, CheckNotAdmin, EnsureUserHasLoyaltyPoints, ShareDataToViews,
+│   │                       # DemoMode, SecurityHeaders
 │   ├── Models/             # Movie, PremiumMovie, Category, Loan, Opinion, Recommendation,
 │   │                       # LoyaltyPoint, ReferralCode, Friendship, User, Role
-│   └── Services/           # MovieService (prices, promotions), RecommendationService (Hoa\Ruler)
+│   ├── Services/           # MovieService (prices, promotions), RecommendationService (Hoa\Ruler)
+│   └── Support/            # FilmMedia (pictures, recordings), Cover, Avatar, MoviePrice, Seo
 ├── database/
+│   ├── data/films.json     # the sample catalogue: 40 films with their sources
 │   ├── migrations/
 │   └── seeders/            # roles, categories, movies, users, loans, opinions
 ├── lang/                   # pl and en translations
@@ -20,13 +23,14 @@ RentalVOD-Project-Laravel/
 ├── routes/web.php
 ├── tests/                  # PHPUnit feature and unit tests
 ├── docs/                   # documentation (PDF/DOCX), ERD
+├── deploy/                 # the public demo in one container
 └── .tools/docker/          # Docker setup
 ```
 
 ## Main modules
 
 - **MoviesController** - catalogue, film page, search, cover images.
-- **UsersController** - profile, settings, avatar, basket (stored in the session), checkout, loans, premium upgrade.
+- **UsersController** - profile, settings, avatar, basket (stored in the session), checkout, loans, the player with its recording and captions, premium upgrade.
 - **AuthController** - login, registration (creates a referral code, accepts an optional referral code), logout.
 - **OpinionController**, **FriendshipController**, **MovieRecommendationController** - ratings, friend requests and recommending a film to a friend.
 - **AdminController** - dashboard, users, orders, films, categories, promotions toggle, super-promo price and the recommendation rule.
@@ -35,10 +39,12 @@ RentalVOD-Project-Laravel/
 
 ## Middleware and access
 
-- Public routes: home, catalogue, film page, search, terms (`/regulamin`), sitemap, robots.
+- Public routes: home, catalogue, film page, search, terms (`/regulamin`), credits (`/zrodla`), sitemap, robots.
 - `auth`: profile, settings, opinions, loans, premium, friends, recommendations.
 - `CheckNotAdmin`: basket and checkout are for regular users only.
 - `IsAdmin`: everything under `/admin` plus the super-promo and rule endpoints.
+- A recording is sent only to the person who rented the film, on the days of the rental.
+- `DemoMode` refuses every write of the public demo that is not on its list; `SecurityHeaders` adds the content security policy.
 - `EnsureUserHasLoyaltyPoints` creates a loyalty points record (0 points) for a signed-in user who has none.
 
 ## Data model

@@ -1,6 +1,12 @@
 # Deployment
 
-There is no CI workflow or hosting config in the repository. The project runs locally; it is shown in a [video demo on YouTube](https://www.youtube.com/watch?v=uPIp8MLDDec).
+## The public demo
+
+[rentalvod.dawidolko.pl](https://rentalvod.dawidolko.pl) runs from the folder [`deploy/`](https://github.com/dawidolko/RentalVOD-Project-Laravel/tree/main/deploy): one container of at most 160 MB with nginx, PHP-FPM and one SQLite file. The file is built from the seeders at every start and every night at 02:00 UTC, so there is nothing to back up. `release.sh` builds a commit, starts it, checks two pages and goes back when they do not answer. The steps are in [`deploy/README.md`](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/deploy/README.md).
+
+One button signs in as a sample customer. Registration, opinions, uploads, account data and every change in the admin panel are refused by the server, and the payment form asks for no card.
+
+There is no CI workflow in the repository.
 
 ## Local Docker stack
 
@@ -36,3 +42,4 @@ From [`.env.example`](https://github.com/dawidolko/RentalVOD-Project-Laravel/blo
 | `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | Mail |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_USE_PATH_STYLE_ENDPOINT` | Optional S3 storage |
 | `VITE_APP_NAME` | App name exposed to Vite |
+| `DEMO_MODE`, `DEMO_INDEX`, `DEMO_ACCOUNT`, `DEMO_ADMIN_PASSWORD` | The public demo |

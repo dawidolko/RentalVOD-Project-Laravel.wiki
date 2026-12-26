@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - PHP 8.2 or newer (`"php": "^8.2"` in `composer.json`) and Composer
-- Node.js 18 or newer with npm (from the README)
+- Node.js 20.19 or newer with npm (required by Vite 7)
 - MySQL 8 or MariaDB
 
 ## Manual setup
@@ -28,7 +28,7 @@ php artisan migrate --seed
 php artisan serve        # http://127.0.0.1:8000
 ```
 
-`php artisan storage:link` is run by the start scripts and the Docker entrypoint; film covers are served from `public/storage/img`.
+`php artisan storage:link` is also run by the Docker entrypoint; pictures uploaded in the admin panel are served from `public/storage`.
 
 ## Start scripts (XAMPP)
 
@@ -64,8 +64,8 @@ See [[Deployment]] for what it starts.
 php artisan test
 ```
 
-`phpunit.xml` runs the tests against an in-memory SQLite database. Feature tests cover admin pages, film prices and SEO output (`tests/Feature`).
+`phpunit.xml` runs the tests against an in-memory SQLite database. The tests cover the admin pages, film prices, the sample catalogue with its files, access rules, the demo and SEO output.
 
 ## Seeded data
 
-`php artisan migrate --seed` fills roles, categories, films, users, loans and opinions. The first user in [`database/seeders/UsersSeeder.php`](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/database/seeders/UsersSeeder.php) has the admin role; the demo logins are in that file.
+`php artisan migrate --seed` fills roles, categories, 40 films, users, loans, opinions and friends. An installation with the older sample films keeps them after `php artisan migrate`; `migrate:fresh --seed` replaces the whole database. The first user in [`database/seeders/UsersSeeder.php`](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/database/seeders/UsersSeeder.php) has the admin role; the demo logins are in that file.

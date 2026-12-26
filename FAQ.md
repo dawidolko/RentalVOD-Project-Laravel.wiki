@@ -24,9 +24,17 @@ Yes. `start.sh` and `start.bat` run `composer require` for stripe/stripe-php, be
 
 The scripts call the XAMPP MySQL client by absolute path (`/Applications/xampp/xamppfiles/bin/mysql`, `/opt/lampp/bin/mysql` or `%systemDrive%\xampp\mysql\bin\mysql`) as `root` without a password. Without XAMPP, create the `rentalVOD` database yourself and follow the manual steps.
 
-### Film covers do not show.
+### Which films are in the sample catalogue?
 
-Covers are under `storage/app/public/img`. Run `php artisan storage:link` so `public/storage` points there.
+Forty films that may be shown: 34 classics out of copyright in the United States and six open movies made with Blender. Their pictures and recordings are listed in [CREDITS.md](https://github.com/dawidolko/RentalVOD-Project-Laravel/blob/main/CREDITS.md) and on the page [Sources](https://rentalvod.dawidolko.pl/zrodla). In other countries the terms can differ.
+
+### Why can some films not be rented?
+
+Seven films have pictures only, because the rights of their European authors may still run in the European Union. They stay in the catalogue and say so.
+
+### A film I added has no picture.
+
+It gets a cover drawn in code, with colours and a figure of its genre. An uploaded picture (JPG, PNG or WEBP, 2 MB) replaces it; `php artisan storage:link` must have been run.
 
 ### Which ports does the Docker stack use?
 
